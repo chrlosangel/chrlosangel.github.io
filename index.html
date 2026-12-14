@@ -1,70 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>J. Carlos Angel - Portfolio</title>
-    <style>
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 800px; 
-              margin: 40px auto; padding: 20px; line-height: 1.6; color: #ffffff; background-color: #1d2226; }
-        h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: #ffffff; }
-        .subtitle { color: #008099; font-size: 1.2rem; margin-bottom: 2rem; }
-        .btn { display: inline-block; background: #24292e; color: #fff; padding: 10px 20px; text-decoration: none; border-radius: 6px; margin-top: 10px; }
-        .btn:hover { background: #444; }
-        .project-card { border: 1px solid #e1e4e8; padding: 20px; border-radius: 6px; margin-bottom: 20px; }
-        .project-title { font-weight: bold; font-size: 1.2rem; }
-        .tags { font-size: 0.9rem; color: #586069; margin-top: 5px; }
-        .tag { background: #f1f8ff; color: #0366d6; padding: 2px 8px; border-radius: 12px; font-size: 0.8rem; margin-right: 5px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J. Carlos Angel</title>
+<meta name="claude:search" content="A personal academic website for a computational biology PhD candidate, with research, experience, publications, talks and contact sections. The opening screen shows a wide interactive Hi-C contact map that switches between a low-resolution and a reconstructed high-resolution view. Clean white page with red heat-map accents, similar to an academic homepage or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121113);--ink:light-dark(#141214,#f1eeee);--mute:light-dark(#5d585b,#a9a2a5);--line:light-dark(#e6e1e2,#2c282b);--red:light-dark(#c8231b,#ff5a4c);--wash:light-dark(#fbeeec,#24161a);--deep:light-dark(#141214,#1b181a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>J. Carlos Angel 🇲🇽</h1>
-        <div class="subtitle">Computational Biologist and Bioinformatician </div>
-        <p> ¡Hola! </p>
-            
-        <p> I am a Computational Biology PhD candidate at Columbia University, 
-            under the supervision of Dr. Gamze Gürsoy and Dr. Chao Lu. </p>
-        
-        <p> My current research focuses on understanding how genomic and epigenomic regulation drive rare diseases and cancer. 
-            I aim to enable precision medicine applications by combining machine learning with large-scale 
-            functional genomics. During my PhD, I have developed biophysical and statistical tools and implemented machine learning models to integrate multiomics data.</p>
+<style>
+nav{position:relative;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav .scroll{display:flex;gap:4px}
+nav .scroll a{flex:none;text-decoration:none;color:var(--mute);padding:10px 10px;font-size:15px;border-radius:6px}
+nav .scroll a:hover{color:var(--ink);background:var(--wash)}
+@media(min-width:900px){nav{position:sticky;top:0}}
+</style>
+<nav><div class="wrap"><b>J. Carlos Angel</b><div class="scroll">
+<a href="#research">Research</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#about">About</a><a href="#contact">Contact</a>
+</div></div></nav>
 
-        <p> Beyond my academic work, I am an avid advocate for mental health and HIV prevention, specifically within the LGBTQ community. </p>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,13fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,4.3vw,56px);letter-spacing:-.01em}
+.role{color:var(--mute);margin:14px 0 22px;font-size:17px}
+.lede{font-size:18px;max-width:34em;margin:0 0 26px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn svg{width:18px;height:18px;fill:currentColor}
+figure{margin:0}
+#map{width:100%;display:block;aspect-ratio:3.6/1}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin-top:14px}
+.seg button{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--red);color:#fff}
+figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;color:var(--mute);font-size:13px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band"><div class="wrap hero">
+<div>
+<h1>J. Carlos Angel</h1>
+<p class="role">Ph.D. candidate in Computational Biology · <a href="https://g2lab.org/">G2 Lab</a> &amp; <a href="https://chaolulab.com/">Lu Lab</a>, Columbia University · New York, NY</p>
+<p class="lede">I develop statistical and machine-learning methods for 3D genome and multi-omic data, and translate them to cancer genomics, single-cell drug-perturbation screens, and AI-driven clinical trial matching for precision oncology.</p>
+<div class="btns">
+<a class="btn p" href="#research">See my research</a>
+<a class="btn" href="https://github.com/chrlosangel"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+<a class="btn" href="#contact">Contact</a>
+</div>
+</div>
+<figure>
+<canvas id="map" role="img" aria-label="Simulated Hi-C contact map shown as a triangle"></canvas>
+<figcaption>
+<div class="seg" role="group" aria-label="Map resolution">
+<button id="lo" type="button" aria-pressed="false">Low-resolution input</button><button id="hi" type="button" aria-pressed="true">High-resolution</button>
+</div>
+<span>Simulated Hi-C contact map, for illustration</span>
+</figcaption>
+</figure>
+</div></header>
 
-        <a href="#" class="btn">Download My Resume! (PDF)</a>
-    </header>
+<style>
+#research .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+#research h3.k{font-size:22px;padding-bottom:12px;border-bottom:3px solid var(--ink);margin-bottom:4px}
+.proj{padding:20px 0;border-bottom:1px solid var(--line)}
+.proj h4{font:700 19px/1.25 "Space Grotesk",sans-serif;margin:0 0 6px}
+.proj p{margin:0 0 10px;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:13px}
+.tags span{background:var(--wash);color:var(--red);padding:3px 9px;border-radius:99px;font-weight:600}
+.tags a{padding:3px 0;font-weight:600}
+@media(max-width:800px){#research .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="research"><div class="wrap">
+<h2>Research</h2>
+<div class="cols">
+<div><h3 class="k">Method development</h3><div id="methods"></div></div>
+<div><h3 class="k">Translational genomics</h3><div id="transl"></div></div>
+</div>
+</div></section>
 
-    <hr style="margin: 40px 0; border: 0; border-top: 1px solid #eaecef;">
+<style>
+#experience{background:var(--wash)}
+.job{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:8px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.job .when{color:var(--red);font-weight:600;font-size:15px}
+.job h3{font-size:20px}
+.job .org{color:var(--mute);margin:4px 0 8px;font-size:15px}
+.job ul{margin:0;padding-left:1.1em}
+.job li{margin:4px 0}
+@media(max-width:640px){.job{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="experience"><div class="wrap">
+<h2>Experience</h2>
+<div id="jobs"></div>
+</div></section>
 
-    <section>
-        <h2>Projects</h2>
+<style>
+#publications ol{margin:0;padding-left:2.2em;max-width:62em}
+#publications li{margin:0 0 14px;padding-left:4px}
+#publications li::marker{color:var(--mute);font-size:14px}
+#publications em{font-style:italic;font-weight:600}
+#publications h3{font-size:20px;margin:34px 0 14px}
+.note{color:var(--mute);font-size:14px;margin:0 0 18px}
+</style>
+<section class="band" id="publications"><div class="wrap">
+<h2>Publications &amp; preprints</h2>
+<p class="note">† equal contribution</p>
+<ol id="pubs"></ol>
+<h3>Under review / in preparation</h3>
+<ol id="prep" start="12"></ol>
+</div></section>
 
-        <div class="project-card">
-            <div class="project-title">Nucleotide VQ-VAE</div>
-            <div class="tags">
-                <span class="tag">PyTorch</span>
-                <span class="tag">Genomics</span>
-                <span class="tag">Unsupervised Learning</span>
-            </div>
-            <p>Implemented a VQ-VAE model using PyTorch to encode and reconstruct nucleotide sequences. Focused on optimizing the codebook utilization and managing commitment loss for discrete representation.</p>
-            <a href="#">View Code on GitHub &rarr;</a>
-        </div>
+<style>
+#talks{background:var(--deep);color:#f1eeee}
+#talks h2{color:#fff}
+.talk{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:4px 28px;padding:16px 0;border-top:1px solid #3a3437}
+.talk .when{color:#ff5a4c;font-weight:600;font-size:15px}
+.talk b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.talk span{display:block;color:#cfc8cb;font-size:15px}
+@media(max-width:600px){.talk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="talks"><div class="wrap">
+<h2>Talks &amp; posters</h2>
+<div id="talklist"></div>
+</div></section>
 
-        <div class="project-card">
-            <div class="project-title">Another Project Name</div>
-            <div class="tags">
-                <span class="tag">Python</span>
-                <span class="tag">Data Analysis</span>
-            </div>
-            <p>Description of another project you have worked on.</p>
-        </div>
-    </section>
+<style>
+#about .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,48px)}
+#about h3{font-size:20px;padding-bottom:10px;border-bottom:3px solid var(--ink);margin-bottom:12px}
+#about ul{list-style:none;margin:0;padding:0}
+#about li{padding:8px 0;border-bottom:1px solid var(--line)}
+#about li small{display:block;color:var(--mute);font-size:14px}
+.skills{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:10px 28px}
+.skills dt{font-weight:600}
+.skills dd{margin:0;color:var(--mute)}
+@media(max-width:860px){#about .grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}.skills dd{margin-bottom:8px}}
+</style>
+<section class="band" id="about"><div class="wrap">
+<h2>Education, awards &amp; service</h2>
+<div class="grid">
+<div><h3>Education</h3><ul>
+<li>Ph.D., Computational Biology<small>Columbia University · 2022 – early 2027</small></li>
+<li>M.Phil., Computational Biology<small>Columbia University · 2025</small></li>
+<li>M.Sc., Computational Biology<small>Columbia University · 2024</small></li>
+<li>B.S., Genomic Sciences (Bioinformatics)<small>Universidad Nacional Autónoma de México · 2020</small></li>
+<li>Undergraduate thesis research<small>UCSD / La Jolla Institute, advisor Dr. Anjana Rao · 2020</small></li>
+</ul></div>
+<div><h3>Awards &amp; programs</h3><ul>
+<li>Herbert Irving Comprehensive Cancer Center Research Grant<small>2025</small></li>
+<li>AI and Machine Learning Bootcamp, Columbia University &amp; Bloomberg<small>Selected ~100 of 1,500 applicants</small></li>
+<li>Mitacs Globalink Research Internship Fellowship<small>2019</small></li>
+</ul></div>
+<div><h3>Service &amp; teaching</h3><ul>
+<li>Reviewer, RECOMB<small>2026 and 2027</small></li>
+<li>Research mentor, Cambridge Future Scholar Programme (CCIR)<small>2025 – 2026 · graph neural network for enhancer–promoter interactions in pancreatic cancer</small></li>
+<li>Teaching assistant, UNAM<small>Frontiers in Genomics, 2021 – 2022 · Molecular Biology II, 2019</small></li>
+</ul></div>
+</div>
+<dl class="skills" id="skills"></dl>
+</div></section>
 
-    <footer style="margin-top: 60px; color: #666; font-size: 0.9rem;">
-        <p>&copy; 2026 Carlos Angel. Hosted on GitHub Pages.</p>
-    </footer>
+<style>
+#contact{background:var(--red);color:#fff}
+#contact h2{color:#fff;margin-bottom:12px}
+#contact p{font-size:18px;max-width:36em;margin:0 0 22px}
+#contact .btn{border-color:#fff;color:#fff}
+#contact .btn.p{background:#fff;color:#a8160f}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--mute)}
+</style>
+<section class="band" id="contact"><div class="wrap">
+<h2>Get in touch</h2>
+<p>I'm finishing my PhD in early 2027 and am interested in roles at the intersection of computational method development and precision medicine.</p>
+<div class="btns">
+<a class="btn p" href="mailto:jcarlosc.angel@gmail.com">jcarlosc.angel@gmail.com</a>
+<a class="btn" href="https://github.com/chrlosangel">github.com/chrlosangel</a>
+</div>
+</div></section>
+<footer><div class="wrap">© J. Carlos Angel · Updated December 2026</div></footer>
 
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gh='https://github.com/';
+const methods=[
+ {t:'pC-SAC: high-resolution 3D genome reconstruction',d:'A probabilistic method that recovers high-resolution Hi-C contact maps from low-resolution input. Reconstruction is framed as constrained sampling: adaptive importance sampling with sequential Monte Carlo generates ensembles of 3D chromatin chains that satisfy physical constraints from the data while minimizing a collision- and distance-based error, reducing the sequencing depth needed for high-resolution analysis.',tags:['Nucleic Acids Research 2025','ISMB/ECCB 2025','C++ · Python'],url:gh+'G2Lab/pCSAC'},
+ {t:'DifFracTion: normalization and differential testing for Hi-C',d:'A statistical framework for comparing chromatin contact maps across samples with different coverage and conditions. It models the genomic distance-decay of contacts for distance-aware normalization, captures local deviations from the expected decay, and scores differential interactions with a subsampling-based test.',tags:['ECCB 2026','RECOMB 2027','Python'],url:gh+'G2Lab/DifFracTion'},
+ {t:'Genomic signal tokenization',d:'A vector-quantized variational autoencoder (VQ-VAE) that discretizes continuous, high-dimensional genomic signal into a shared latent codebook, enabling token-based, language-model-style representation learning on genomic data.',tags:['Deep generative models']}
+];
+const transl=[
+ {t:'AI clinical trial matching for precision oncology',d:'At Weill Cornell Medicine, built a generative-AI decision-support system that ranks active clinical trials by expected personalized benefit for cancer patients, integrating clinical, genomic and EHR data to support physician enrollment recommendations. Slated for internal use at WCM.',tags:['Weill Cornell 2026','LLM agents · RAG','Python'],url:gh+'chrlosangel/PrecisionOncology_TrialMatcher'},
+ {t:'Non-coding somatic mutations in head and neck cancer',d:'Integrated WGS, RNA-seq, ATAC-seq and Hi-C from HNSCC tumors to identify somatic mutations that alter 3D genome organization at haplotype resolution, with statistical tests for allele-specific chromatin interactions and mutation-associated changes in genome folding.',tags:['Cancer genomics','Python · Rust · Awk'],url:gh+'chrlosangel/'},
+ {t:'Single-cell chemical perturbation screens (sci-Plex)',d:'An efficient, reproducible end-to-end pipeline for multiplexed single-cell drug screens: two-level demultiplexing and doublet removal, QC and normalization, dimensionality reduction, and clustering of perturbation responses to characterize drug-induced transcriptional states.',tags:['Single-cell','R · Awk'],url:gh+'chrlosangel/SciPlex'}
+];
+const proj=p=>`<div class="proj"><h4>${esc(p.t)}</h4><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}${p.url?`<a href="${esc(p.url)}">Code on GitHub</a>`:''}</div></div>`;
+document.getElementById('methods').innerHTML=methods.map(proj).join('');
+document.getElementById('transl').innerHTML=transl.map(proj).join('');
+
+const jobs=[
+ {w:'Jun – Aug 2026',t:'AI in Precision Oncology Developer',o:'Weill Cornell Medicine · Dr. Olivier Elemento',b:['Built a generative-AI system that ranks clinical trials by personalized benefit from patient clinical, genomic and EHR data.']},
+ {w:'2022 – early 2027',t:'PhD Student',o:'Columbia University · Dr. Gamze Gürsoy and Dr. Chao Lu',b:['Developed pC-SAC and DifFracTion, methods for 3D genome reconstruction and cross-sample Hi-C comparison.','Linked non-coding somatic mutations to 3D genome rewiring in head and neck cancer; built a sci-Plex drug-screen pipeline and a VQ-VAE for genomic tokenization.']},
+ {w:'2020 – 2022',t:'Associate Bioinformatics Specialist',o:'La Jolla Institute for Immunology / UCSD · Dr. Anjana Rao and Dr. Patrick Hogan',b:['Built and maintained NGS pipelines across genomic and epigenomic assays and advised collaborators on design and statistics; work in Nature Structural & Molecular Biology and Nature Communications.','With Dana-Farber / Harvard Medical School: HMCP 5hmC pipeline for the hydroxymethylation landscape of T-cell lymphoma.','With the University of Munich: CMS-IP 5hmC pipeline with spike-in normalization to study TET3–MECP2 crosstalk in neuronal maturation.']},
+ {w:'2019 – 2020',t:'Undergraduate Researcher',o:'La Jolla Institute for Immunology · Dr. Anjana Rao and Dr. Isaac Lopez-Moyado',b:['Thesis: flanking DNA sequence determines DNA methylation maintenance in proliferation, cancer and aging. Built WGBS pipelines and methods for focal methylation change, identifying a hexanucleotide rank order that predicts DNMT1–UHRF1 maintenance efficiency.']},
+ {w:'May – Aug 2019',t:'Fellowship Researcher',o:'Mitacs Globalink / University of Montreal · Dr. Serge McGraw',b:['Analyzed RNA-seq from DNMT1-KO pre-implantation embryos; benchmarked and extended RNA-seq pipelines in GenPipes (Canada Bioinformatics Platform).']},
+ {w:'2018 – 2019',t:'Undergraduate Researcher',o:'Universidad Nacional Autónoma de México · Dr. Viviana Valadez, MSc. Karel Estrada Huerta',b:['ChIP-seq and RNA-seq pipelines for chromatin-organizing proteins in Drosophila; comparative genomics and phylogenetics of Enterobacter.']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${esc(j.w)}</div><div><h3>${esc(j.t)}</h3><div class="org">${esc(j.o)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>`).join('');
+
+const me=s=>esc(s).replace(/Angel, J\. ?C\.?†?|Angel, C†\./g,m=>`<b>${m}</b>`);
+const pub=p=>`<li>${me(p[0])} ${esc(p[1])} <em>${esc(p[2])}</em></li>`;
+const pubs=[
+ ['Angel, J. C., El Amraoui, N., & Gürsoy, G. (2025).','pC-SAC: A method for high-resolution 3D genome reconstruction from low-resolution Hi-C data.','Nucleic Acids Research.'],
+ ['Lam, N., Angel, J. C.†, Buchholz, B. A., … & Farber, D. L. (2025).','Asynchronous aging and turnover of human circulating and tissue-resident memory T cells across sites.','Immunity.'],
+ ['Ingersoll, S., Trouth, A., Angel, J. C.†, … Lu, C., Ramachandran, S., & Ren, X. (2026).','Self-clustering of three CBX2 proteins drives bridging-induced phase separation to promote facultative heterochromatinization of Polycomb target genes.','Molecular Cell.'],
+ ['Georges, R. O., Sepulveda, H., Angel, J. C., … & Rao, A. (2022).','Acute deletion of TET enzymes results in aneuploidy in mouse embryonic stem cells through decreased expression of Khdc3.','Nature Communications.'],
+ ['Zhang, Y., Karagiannis, D., … Angel, J. C … & Que, J. (2024).','Epigenetic regulation of p63 blocks squamous-to-neuroendocrine transdifferentiation in esophageal development and malignancy.','Science Advances.'],
+ ['Sepulveda, H., Li, X., … Angel, J. C., … & Rao, A. (2025).','OGT prevents DNA demethylation and suppresses the expression of transposable elements in heterochromatin by restraining TET activity genome-wide.','Nature Structural & Molecular Biology.'],
+ ['Gallitto, M., Zhang, X., … Angel, J. C., … & Wu, C. C. (2025).','Targeted delivery of napabucasin with radiotherapy improves outcomes in diffuse midline glioma.','Neuro-Oncology.'],
+ ['Traube, F. R., Gasparoni, G., … Angel, J. C., … Rao, A., Walter, J., & Michalakis, S. (2025).','Crosstalk between the methyl-cytosine dioxygenase TET3 and the methyl-CpG-binding protein MECP2 controls neuronal maturation.','bioRxiv.'],
+ ['Lopez-Moyado, I. F., Hernandez-Espinosa, L., Angel, J. C., … & Rao, A. (2026).','Flanking DNA sequences determine DNA methylation maintenance in proliferation, cancer and aging.','bioRxiv.'],
+ ['Battu, S. K., Angel, C†., Hogan, P. G., Arteaga Vazquez, L. J., & Villalobos, B. (2025).','Transcriptional mechanisms governing TOX expression in exhausted CD8+ T cells.','The Journal of Immunology.'],
+ ['Hossain, I., Kwon, S. Y., … Angel, J. C.','Delineating the epigenetic modifiers that shape the dichotomy between human trophoblast and epiblast.','Accepted in Nature Communications.']
+];
+const prep=[
+ ['Angel, J. C., & Gürsoy, G.','DifFracTion: Systematic normalization and differential chromatin interaction identification for cross-sample comparison of Hi-C datasets.','Submitted to RECOMB 2027.'],
+ ['Angel, J. C., Sahu, V., Gürsoy, G., & Lu, C.','Deciphering the impact of non-coding somatic mutations on chromatin conformation and gene regulation in HNSCC progression.','In preparation.'],
+ ['Sahu, V., Angel, J. C., Schoonen, A., McFaline-Figueroa, J., & Lu, C.','Identifying metabolism-driven cell states in head and neck squamous cell carcinoma.','In preparation.'],
+ ['Bertulfo, K., Debackere, K., … Angel, J. C., … Ferrando, A., & Palomero, T.','CREBBP/EP300 bromodomain inhibition potentiates JAK2 inhibition in post-myeloproliferative neoplasm secondary acute myeloid leukemia.','In preparation.']
+];
+document.getElementById('pubs').innerHTML=pubs.map(pub).join('');
+document.getElementById('prep').innerHTML=prep.map(pub).join('');
+
+const talks=[
+ ['Sep 2026','25th European Conference on Computational Biology (ECCB)','Geneva, Switzerland','DifFracTion: Systematic normalization and differential chromatin interaction identification for cross-sample comparison of Hi-C datasets'],
+ ['Jul 2025','ISMB / ECCB','Liverpool, UK','pC-SAC: A method for high-resolution 3D genome reconstruction from low-resolution Hi-C data'],
+ ['Jun 2025','New York Chromatin Club Symposium','New York, NY','pC-SAC'],
+ ['Aug 2024','McMillan CSNCG','New York, NY','pC-SAC'],
+ ['Sep 2023','Mid-Atlantic Bioinformatics Conference','Philadelphia, PA','pC-SAC']
+];
+document.getElementById('talklist').innerHTML=talks.map(t=>`<div class="talk"><div class="when">${esc(t[0])}</div><div><b>${esc(t[1])}</b><span>${esc(t[2])} · ${esc(t[3])}</span></div></div>`).join('');
+
+const skills=[
+ ['Statistical methods','Sequential Monte Carlo, importance sampling, resampling-based inference, differential testing, generative models (VQ-VAE), physical modeling, dimensionality reduction'],
+ ['Machine learning / AI','PyTorch, Hugging Face, LLM agents, retrieval-augmented generation, prompt engineering, API integration'],
+ ['Genomic assays','Hi-C, Micro-C, WGS, RNA-seq, ATAC-seq, ChIP-seq, CUT&Run, CUT&Tag, WGBS, CMS-IP, scRNA-seq, scATAC-seq, sci-Plex, Perturb-seq'],
+ ['Programming','Python, R, C++, Rust, Linux/Bash, Awk, Perl · Nextflow, Snakemake · HPC, AWS']
+];
+document.getElementById('skills').innerHTML=skills.map(s=>`<dt>${esc(s[0])}</dt><dd>${esc(s[1])}</dd>`).join('');
+
+/* Simulated Hi-C triangle */
+const N=96,M=Array.from({length:N},()=>new Float32Array(N));
+const tads=[[0,18],[18,40],[40,52],[52,78],[78,96]];
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const tadOf=i=>tads.findIndex(([a,b])=>i>=a&&i<b);
+for(let i=0;i<N;i++)for(let j=i;j<N;j++){
+ const d=j-i;let v=1/Math.pow(d+1,1.05);
+ if(tadOf(i)===tadOf(j))v*=4;
+ for(const[a,b]of tads){const di=i-a,dj=j-(b-1);v+=0.55*Math.exp(-(di*di+dj*dj)/3)}
+ if(tadOf(i)+1===tadOf(j))v*=1.35;
+ v*=0.8+0.4*rnd();M[i][j]=M[j][i]=v;
+}
+const coarse=(b)=>{const C=Array.from({length:N},()=>new Float32Array(N));
+ for(let I=0;I<N;I+=b)for(let J=0;J<N;J+=b){let s=0,n=0;for(let i=I;i<Math.min(I+b,N);i++)for(let j=J;j<Math.min(J+b,N);j++){s+=M[i][j];n++}
+  const m=s/n;for(let i=I;i<Math.min(I+b,N);i++)for(let j=J;j<Math.min(J+b,N);j++)C[i][j]=m}
+ return C};
+const LO=coarse(8);
+let mode='hi';
+const cv=document.getElementById('map'),ctx=cv.getContext('2d');
+const D=58;
+const draw=()=>{
+ const W=cv.clientWidth,H=cv.clientHeight,r=window.devicePixelRatio||1;
+ if(!W)return;
+ cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);ctx.clearRect(0,0,W,H);
+ const red=getComputedStyle(document.querySelector('.seg button[aria-pressed=true]')).backgroundColor;
+ const A=mode==='hi'?M:LO,d=W/N,base=H-22,h=d/2*(base/(D*d/2));
+ ctx.fillStyle=red;
+ for(let i=0;i<N;i++)for(let j=i;j<N&&j-i<=D;j++){
+  const a=Math.max(0,Math.min(1,(Math.log(A[i][j])+4.7)/5.2));if(a<0.03)continue;
+  const x=(i+j+1)/2*d,y=base-(j-i)*h;
+  const q=.5;ctx.globalAlpha=a;ctx.beginPath();ctx.moveTo(x,y-h-q);ctx.lineTo(x+d/2+q,y);ctx.lineTo(x,y+h+q);ctx.lineTo(x-d/2-q,y);ctx.closePath();ctx.fill();
+ }
+ ctx.globalAlpha=1;
+ ctx.font='600 13px Inter,sans-serif';
+ ctx.textAlign='left';ctx.fillStyle=getComputedStyle(document.querySelector('.role')).color;
+ ctx.fillText(mode==='hi'?'1 bin = fine resolution':'8× coarser bins',0,H-4);
+ ctx.textAlign='right';ctx.fillText('Genomic position →',W,H-4);
+};
+const ro=new ResizeObserver(draw);ro.observe(cv);
+const lo=document.getElementById('lo'),hi=document.getElementById('hi');
+const set=m=>{mode=m;lo.setAttribute('aria-pressed',m==='lo');hi.setAttribute('aria-pressed',m==='hi');draw()};
+lo.addEventListener('click',()=>set('lo'));hi.addEventListener('click',()=>set('hi'));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+document.fonts&&document.fonts.ready.then(draw);
+}
+</script>
 </body>
 </html>
